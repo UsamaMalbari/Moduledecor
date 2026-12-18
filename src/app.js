@@ -71,7 +71,17 @@ const PATHS = {
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
 const logo = () => `<a class="logo" href="#/"><i>${icon('box')}</i><span>MODULE<b>DECOR</b></span></a>`;
 const head = (eye, title, lead='') => `<p class="eyebrow">${eye}</p><h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}`;
-const banner = (title, sub, img) => `<div class="banner" style="--img:url(${IMG(img)})"><div class="wrap"><div class="crumb"><a href="#/">Home</a> › ${title}</div><h1>${title}</h1><p>${sub}</p></div></div>`;
+const banner = (title, sub, img) => {
+  const imageUrl = new URL(IMG(img), document.baseURI).href;
+
+  return `<div class="banner" style="--img:url('${imageUrl}')">
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> › ${title}</div>
+      <h1>${title}</h1>
+      <p>${sub}</p>
+    </div>
+  </div>`;
+};
 /* --img is resolved relative to styles.css, so build absolute URLs */
 const tile = (p) => `<a class="tile" href="#/products/${p.slug}"><img src="${PIMG(p)}" alt="${p.name}"><span>${p.name}</span></a>`;
 const cards = (list, cls) => `<div class="grid ${cls}">${list.map(([i,t,d])=>`<article class="card"><div class="badge">${icon(i)}</div><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>`;
