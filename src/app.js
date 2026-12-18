@@ -191,21 +191,6 @@ function showReview(){
   const [q,n,r] = REVIEWS[reviewIndex];
   box.innerHTML = `<p>“${q}”</p><h3 style="font-size:15px;margin:18px 0 0">${n}</h3><p style="font-size:13px;color:var(--muted)">${r}</p><div class="dots">${REVIEWS.map((_,i)=>`<button data-review="${i}" class="${i===reviewIndex?'on':''}" aria-label="Review ${i+1}"></button>`).join('')}</div>`;
 }
-
-function route(){
-  const [page='', slug] = location.hash.replace(/^#\/?/,'').split('/');
-  const product = page==='products' && PRODUCTS.find(p=>p.slug===slug);
-  $('#app').innerHTML = product ? PAGES.product(product) : (PAGES[page] || PAGES[''])();
-  $$('.banner').forEach(b=>{const rel=b.style.getPropertyValue('--img').slice(4,-1); b.style.setProperty('--img',`url("${new URL(rel,document.baseURI).href}")`)});
-  $$('nav a[data-r]').forEach(a=>a.classList.toggle('on', a.dataset.r===page));
-  $('nav').classList.remove('open'); $('.drop').classList.remove('open'); $('#search').hidden = true;
-  document.activeElement?.blur();
-  const heading = product ? plain(product.name) : {about:'About',materials:'Materials',gallery:'Gallery',products:'Products',quote:'Request a Quote',faq:'FAQ',contact:'Contact'}[page];
-  document.title = heading ? `${heading} | Module Decor LLC` : 'Module Decor LLC | Custom Flight Cases, UAE';
-  galFilter = 'All'; galShown = GALLERY_PAGE; if($('#gal')) applyGallery();
-  showReview(); scrollTo(0,0); onScroll();
-}
-
 document.addEventListener('click', e => {
   const t = e.target, hit = s => t.closest(s);
   if(hit('#theme')){ document.body.classList.toggle('dark'); try{localStorage.dark = document.body.classList.contains('dark')?'1':''}catch{} }
