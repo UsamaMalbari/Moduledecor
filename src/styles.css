@@ -77,3 +77,14 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .social a{transition:.25s}.social svg{width:19px;height:19px;fill:currentColor;stroke:none}
 .social a:hover{color:#fff!important;transform:translateY(-3px)}.social .linkedin:hover{background:#0a66c2}.social .facebook:hover{background:#1877f2}.social .instagram:hover{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
 #footer .cols .social a{display:grid;place-items:center;margin:0}#footer .base{padding-right:60px}
+/* Mobile banner image visibility fix */
+@media (max-width: 620px) {
+  .banner {
+    background-image:
+      linear-gradient(rgba(12, 12, 12, 0.45), rgba(12, 12, 12, 0.45)),
+      var(--img) !important;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+}
